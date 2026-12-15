@@ -17,3 +17,4 @@ jobs:
         with: { targets: wasm32v1-none }
       - run: cargo test --manifest-path contracts/invoiceshield/Cargo.toml
       - run: cargo build --manifest-path contracts/invoiceshield/Cargo.toml --release --target wasm32v1-none
+        env: { STELLAR_CLI_VERSION: "30.0.1" }
