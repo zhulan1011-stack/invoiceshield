@@ -1,0 +1,48 @@
+{
+  "network": "stellar-testnet",
+  "createdAt": "2026-12-15T08:08:43.185Z",
+  "contractId": "CCHXCMDGMTY66TWWGXGQTCVKVWJYIITOMNPNJ33RYBJ3QNNG5EWL6OLO",
+  "wasmHash": "fed4f4f912b42418a277598a25203986531d981484e122bd00c682d9f3848ad2",
+  "wasmBytes": 14225,
+  "deployTx": "c1526dfb47390a2dce610bf61543bcf2dab8f118b05b206fc9daa2eff06b6ec8",
+  "uploadTx": "9eb2199835d961565b37fa99287b6979ca687455ca713e46987a07149f11a73f",
+  "deployer": "GAVH73TVAUHDF5JXXQZBFWLU4AM46KJMGRTJ76QCS3VN7OUI2MZS7DPH",
+  "beneficiary": "GC35ZVOCITLVRSF5GW4VKJPX35LDTYBCDFEAUOV2ZJASZIRMJTQBNYSN",
+  "arbiter": "GBMV7QZYTCT2OX3SG3QMUC3QMFJATZNU5KD4DXKONTSD6KTPAXT64NUK",
+  "testUsdc": {
+    "note": "Test-issued USDC (ephemeral testnet issuer, NOT Circle USDC)",
+    "issuer": "GBLR2JP5Y4VSHF2GXT4YVMIM62FVRW64W2D2MKHULARLXYVWS7ZEGB3I",
+    "sacId": "CCQOCXB4ZKH6AW4AEFXPPU2LKWYXIVZB7UA4JIVKKGEUNEQS3BAE7GY5",
+    "sacDeployTx": "6aa7d974787b045988077860d0e17b915979a3b3711f55a7d620c1e9cbfb6220"
+  },
+  "nativeSacId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "escrow0": {
+    "id": 0,
+    "asset": "250 test-USDC",
+    "verdict": "Accept",
+    "scoreBps": 9741,
+    "depositTx": "427147fddab6c1e22fca445add4bf126ee4e8dea2f75920b8a64ceb36763ff42",
+    "releaseTx": "6260fe3c3156510d0a8564d6d6bc0140606c85e2c6de81ee903f95e1928f9d14",
+    "earlyReleaseRejected": true,
+    "duplicateInvoiceRejected": true
+  },
+  "escrow1": {
+    "id": 1,
+    "asset": "100 XLM",
+    "verdict": "Haircut",
+    "scoreBps": 7153,
+    "depositTx": "a49942a4203f2c82a1bf9cb4af339c1adc2cdef931dceef9a81918e7e5b6ad40",
+    "disputeTx": "83505ea8c05c3345a2527027b35b3dfe6bf804602b109fd680b10fbe7134697d",
+    "resolveTx": "8b038ab11120cf8e1f7c099a0f51a52166883c38115abfdda7d6f26257bb05a1",
+    "arbiterSplitBeneficiaryBps": 7000
+  },
+  "classicUsdcEscrow": {
+    "amount": "100 test-USDC",
+    "claimableBalanceId": "00000000f28d6c2b80c8d83b7a7c9a9d7d743ac653650185a722f4c7bb25532525262a1d",
+    "createTx": "1785fa20769b8a72017b46107c6181cf562376db7f83b02034e99939f718a322",
+    "claimTx": "1af9dcde94c64a7b852af70e218fd02a8ba8a45c092c1e3236e835e165eeb404"
+  },
+  "beneficiaryUsdcBalanceAfter": "350.0000000",
+  "explorer": "https://stellar.expert/explorer/testnet/contract/CCHXCMDGMTY66TWWGXGQTCVKVWJYIITOMNPNJ33RYBJ3QNNG5EWL6OLO",
+  "note": "Ephemeral testnet keys generated in memory; secrets never saved or printed. Testnet assets have no value."
+}

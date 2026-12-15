@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvoiceShield — risk-gated invoice escrow on Stellar</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">🛡️ InvoiceShield</div>
+  <p class="tag">Risk-gated invoice escrow on Stellar. Every verdict explained, every escrow time-locked by the network.</p>
+  <div class="legend">
+    <span class="chip accept">ACCEPT</span><span class="chip haircut">HAIRCUT</span>
+    <span class="chip convert">CONVERT</span><span class="chip reject">REJECT</span>
+  </div>
+</header>
+<main id="list" aria-live="polite"><p class="muted">Loading seeded demo invoices…</p></main>
+<footer>
+  <p>Demo data is fictional. Escrow simulation is unsigned and never submitted.
+  Classic path: Stellar claimable balances with time predicates.
+  Soroban contract source included for dispute/arbiter logic.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

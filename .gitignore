@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.log
+target/
+contracts/**/target/
+manual-test/*.zip
+manual-test/*.mp4
+manual-test/video-frames/
+docs/COMPETITOR-AUDIT.md

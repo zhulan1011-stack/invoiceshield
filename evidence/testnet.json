@@ -1,0 +1,14 @@
+{
+  "network": "stellar-testnet",
+  "createdAt": "2026-12-15T07:27:38.864Z",
+  "funder": "GCDJIJZFUKBLKRQYWBSNCGETOHAIFXPCWOABBMIGRJJNQYHECUCRIQQR",
+  "beneficiary": "GCUPSY5B7ZHCFHNWNWHEULCCOXNRQYJYAP6C74P5JHCQ2OER4ZTDEQVY",
+  "amountXlm": "25",
+  "beneficiaryClaimAfter": "2026-12-15T07:21:08.000Z",
+  "funderReclaimAfter": "2026-12-15T08:19:38.000Z",
+  "txHash": "70c1d2e897963f33882b805ea681c005eea9a0551ee6e330220ffc5839b730a7",
+  "ledger": 6259201,
+  "claimableBalanceId": "000000003a99fd0430fb26d2b056d4fe2422cd8445f426c5847a28570ada731a2cd31c9d",
+  "explorer": "https://stellar.expert/explorer/testnet/tx/70c1d2e897963f33882b805ea681c005eea9a0551ee6e330220ffc5839b730a7",
+  "note": "Ephemeral testnet keys generated in memory; secrets never saved or printed. Testnet XLM has no value."
+}

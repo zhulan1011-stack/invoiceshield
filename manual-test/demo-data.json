@@ -1,0 +1,451 @@
+[
+  {
+    "invoice": {
+      "id": "INV-2026-001",
+      "supplierName": "Nusantara Components",
+      "payerName": "Pacific Retail Group",
+      "amountUsd": 18400,
+      "dueInDays": 30,
+      "payerConcentration": 0.18,
+      "duplicateFlag": false,
+      "payer": {
+        "onTimeRate": 0.97,
+        "avgDelayDays": 1,
+        "disputes": 1,
+        "invoicesPaid": 142,
+        "defaults": 0,
+        "accountAgeDays": 1095,
+        "avgTicket": 16900,
+        "kycVerified": true,
+        "countryRiskTier": 0
+      },
+      "horizon": {
+        "accountExists": true,
+        "balanceUsd": 62000,
+        "txCount": 840,
+        "trustlineCount": 3,
+        "observedAgeDays": 720,
+        "paymentsLast90d": 38
+      }
+    },
+    "assessment": {
+      "invoiceId": "INV-2026-001",
+      "score": 97.41,
+      "verdict": "ACCEPT",
+      "factors": [
+        {
+          "factor": "On-time payment rate",
+          "points": 29.1,
+          "maxPoints": 30,
+          "note": "97% of 142 invoices paid on time"
+        },
+        {
+          "factor": "Average delay",
+          "points": 9.78,
+          "maxPoints": 10,
+          "note": "Pays on average 1d late"
+        },
+        {
+          "factor": "Track record depth",
+          "points": 10,
+          "maxPoints": 10,
+          "note": "142 invoices paid historically"
+        },
+        {
+          "factor": "Disputes & defaults",
+          "points": 9.79,
+          "maxPoints": 10,
+          "note": "1 disputes, 0 defaults"
+        },
+        {
+          "factor": "Account age",
+          "points": 8,
+          "maxPoints": 8,
+          "note": "Payer account 1095d old"
+        },
+        {
+          "factor": "Ticket-size fit",
+          "points": 10,
+          "maxPoints": 10,
+          "note": "Invoice is 1.1x payer's average ticket"
+        },
+        {
+          "factor": "Payer concentration",
+          "points": 5.74,
+          "maxPoints": 7,
+          "note": "18% of supplier revenue from this payer"
+        },
+        {
+          "factor": "Tenor",
+          "points": 5,
+          "maxPoints": 5,
+          "note": "Due in 30 days"
+        },
+        {
+          "factor": "KYC & jurisdiction",
+          "points": 5,
+          "maxPoints": 5,
+          "note": "KYC verified, country tier 0"
+        },
+        {
+          "factor": "Horizon on-chain signals",
+          "points": 5,
+          "maxPoints": 5,
+          "note": "Account live, 38 payments/90d, ~$62000 balance"
+        }
+      ],
+      "reasons": [
+        "Payer concentration: 18% of supplier revenue from this payer (5.74/7)",
+        "On-time payment rate: 97% of 142 invoices paid on time (29.1/30)",
+        "Average delay: Pays on average 1d late (9.78/10)"
+      ],
+      "terms": {
+        "mode": "claimable-balance",
+        "beneficiaryClaimAfterDays": 30,
+        "funderReclaimAfterDays": 60,
+        "advanceRate": 0.96,
+        "haircutPct": 4,
+        "feeBps": 60,
+        "lockDays": 30,
+        "upfrontPct": 0,
+        "tranches": 1
+      }
+    }
+  },
+  {
+    "invoice": {
+      "id": "INV-2026-002",
+      "supplierName": "Garuda Textiles",
+      "payerName": "Meridian Apparel Co",
+      "amountUsd": 42000,
+      "dueInDays": 75,
+      "payerConcentration": 0.52,
+      "duplicateFlag": false,
+      "payer": {
+        "onTimeRate": 0.71,
+        "avgDelayDays": 17,
+        "disputes": 6,
+        "invoicesPaid": 57,
+        "defaults": 0,
+        "accountAgeDays": 540,
+        "avgTicket": 21000,
+        "kycVerified": true,
+        "countryRiskTier": 1
+      },
+      "horizon": {
+        "accountExists": true,
+        "balanceUsd": 4000,
+        "txCount": 210,
+        "trustlineCount": 1,
+        "observedAgeDays": 400,
+        "paymentsLast90d": 11
+      }
+    },
+    "assessment": {
+      "invoiceId": "INV-2026-002",
+      "score": 71.53,
+      "verdict": "HAIRCUT",
+      "factors": [
+        {
+          "factor": "On-time payment rate",
+          "points": 21.3,
+          "maxPoints": 30,
+          "note": "71% of 57 invoices paid on time"
+        },
+        {
+          "factor": "Average delay",
+          "points": 6.22,
+          "maxPoints": 10,
+          "note": "Pays on average 17d late"
+        },
+        {
+          "factor": "Track record depth",
+          "points": 8.82,
+          "maxPoints": 10,
+          "note": "57 invoices paid historically"
+        },
+        {
+          "factor": "Disputes & defaults",
+          "points": 6.84,
+          "maxPoints": 10,
+          "note": "6 disputes, 0 defaults"
+        },
+        {
+          "factor": "Account age",
+          "points": 5.92,
+          "maxPoints": 8,
+          "note": "Payer account 540d old"
+        },
+        {
+          "factor": "Ticket-size fit",
+          "points": 8.57,
+          "maxPoints": 10,
+          "note": "Invoice is 2.0x payer's average ticket"
+        },
+        {
+          "factor": "Payer concentration",
+          "points": 3.36,
+          "maxPoints": 7,
+          "note": "52% of supplier revenue from this payer"
+        },
+        {
+          "factor": "Tenor",
+          "points": 2.5,
+          "maxPoints": 5,
+          "note": "Due in 75 days"
+        },
+        {
+          "factor": "KYC & jurisdiction",
+          "points": 4,
+          "maxPoints": 5,
+          "note": "KYC verified, country tier 1"
+        },
+        {
+          "factor": "Horizon on-chain signals",
+          "points": 4,
+          "maxPoints": 5,
+          "note": "Account live, 11 payments/90d, ~$4000 balance"
+        }
+      ],
+      "reasons": [
+        "Payer concentration: 52% of supplier revenue from this payer (3.36/7)",
+        "Tenor: Due in 75 days (2.5/5)",
+        "Average delay: Pays on average 17d late (6.22/10)"
+      ],
+      "terms": {
+        "mode": "claimable-balance",
+        "beneficiaryClaimAfterDays": 82,
+        "funderReclaimAfterDays": 120,
+        "advanceRate": 0.79,
+        "haircutPct": 21,
+        "feeBps": 160,
+        "lockDays": 82,
+        "upfrontPct": 0,
+        "tranches": 1
+      }
+    }
+  },
+  {
+    "invoice": {
+      "id": "INV-2026-003",
+      "supplierName": "Borneo Timber Works",
+      "payerName": "HarbourBuild Ltd",
+      "amountUsd": 27500,
+      "dueInDays": 90,
+      "payerConcentration": 0.7,
+      "duplicateFlag": false,
+      "payer": {
+        "onTimeRate": 0.55,
+        "avgDelayDays": 31,
+        "disputes": 3,
+        "invoicesPaid": 19,
+        "defaults": 0,
+        "accountAgeDays": 260,
+        "avgTicket": 11000,
+        "kycVerified": true,
+        "countryRiskTier": 1
+      },
+      "horizon": {
+        "accountExists": true,
+        "balanceUsd": 2100,
+        "txCount": 64,
+        "trustlineCount": 1,
+        "observedAgeDays": 210,
+        "paymentsLast90d": 4
+      }
+    },
+    "assessment": {
+      "invoiceId": "INV-2026-003",
+      "score": 52.14,
+      "verdict": "CONVERT",
+      "factors": [
+        {
+          "factor": "On-time payment rate",
+          "points": 16.5,
+          "maxPoints": 30,
+          "note": "55% of 19 invoices paid on time"
+        },
+        {
+          "factor": "Average delay",
+          "points": 3.11,
+          "maxPoints": 10,
+          "note": "Pays on average 31d late"
+        },
+        {
+          "factor": "Track record depth",
+          "points": 6.51,
+          "maxPoints": 10,
+          "note": "19 invoices paid historically"
+        },
+        {
+          "factor": "Disputes & defaults",
+          "points": 5.26,
+          "maxPoints": 10,
+          "note": "3 disputes, 0 defaults"
+        },
+        {
+          "factor": "Account age",
+          "points": 2.85,
+          "maxPoints": 8,
+          "note": "Payer account 260d old"
+        },
+        {
+          "factor": "Ticket-size fit",
+          "points": 7.14,
+          "maxPoints": 10,
+          "note": "Invoice is 2.5x payer's average ticket"
+        },
+        {
+          "factor": "Payer concentration",
+          "points": 2.1,
+          "maxPoints": 7,
+          "note": "70% of supplier revenue from this payer"
+        },
+        {
+          "factor": "Tenor",
+          "points": 1.67,
+          "maxPoints": 5,
+          "note": "Due in 90 days"
+        },
+        {
+          "factor": "KYC & jurisdiction",
+          "points": 4,
+          "maxPoints": 5,
+          "note": "KYC verified, country tier 1"
+        },
+        {
+          "factor": "Horizon on-chain signals",
+          "points": 3,
+          "maxPoints": 5,
+          "note": "Account live, 4 payments/90d, ~$2100 balance"
+        }
+      ],
+      "reasons": [
+        "Payer concentration: 70% of supplier revenue from this payer (2.1/7)",
+        "Average delay: Pays on average 31d late (3.11/10)",
+        "Tenor: Due in 90 days (1.67/5)"
+      ],
+      "terms": {
+        "mode": "claimable-balance",
+        "beneficiaryClaimAfterDays": 45,
+        "funderReclaimAfterDays": 75,
+        "advanceRate": 0.5,
+        "haircutPct": 50,
+        "feeBps": 260,
+        "lockDays": 45,
+        "upfrontPct": 30,
+        "tranches": 3
+      }
+    }
+  },
+  {
+    "invoice": {
+      "id": "INV-2026-004",
+      "supplierName": "Sunda Electronics",
+      "payerName": "QuickFlip Trading",
+      "amountUsd": 96000,
+      "dueInDays": 75,
+      "payerConcentration": 0.81,
+      "duplicateFlag": true,
+      "payer": {
+        "onTimeRate": 0.42,
+        "avgDelayDays": 38,
+        "disputes": 6,
+        "invoicesPaid": 11,
+        "defaults": 1,
+        "accountAgeDays": 95,
+        "avgTicket": 8500,
+        "kycVerified": false,
+        "countryRiskTier": 2
+      },
+      "horizon": {
+        "accountExists": false
+      }
+    },
+    "assessment": {
+      "invoiceId": "INV-2026-004",
+      "score": 24.43,
+      "verdict": "REJECT",
+      "hardGate": "Duplicate invoice hash already financed — double-financing risk.",
+      "factors": [
+        {
+          "factor": "On-time payment rate",
+          "points": 12.6,
+          "maxPoints": 30,
+          "note": "42% of 11 invoices paid on time"
+        },
+        {
+          "factor": "Average delay",
+          "points": 1.56,
+          "maxPoints": 10,
+          "note": "Pays on average 38d late"
+        },
+        {
+          "factor": "Track record depth",
+          "points": 5.4,
+          "maxPoints": 10,
+          "note": "11 invoices paid historically"
+        },
+        {
+          "factor": "Disputes & defaults",
+          "points": 0,
+          "maxPoints": 10,
+          "note": "6 disputes, 1 defaults"
+        },
+        {
+          "factor": "Account age",
+          "points": 1.04,
+          "maxPoints": 8,
+          "note": "Payer account 95d old"
+        },
+        {
+          "factor": "Ticket-size fit",
+          "points": 0,
+          "maxPoints": 10,
+          "note": "Invoice is 11.3x payer's average ticket"
+        },
+        {
+          "factor": "Payer concentration",
+          "points": 1.33,
+          "maxPoints": 7,
+          "note": "81% of supplier revenue from this payer"
+        },
+        {
+          "factor": "Tenor",
+          "points": 2.5,
+          "maxPoints": 5,
+          "note": "Due in 75 days"
+        },
+        {
+          "factor": "KYC & jurisdiction",
+          "points": 0,
+          "maxPoints": 5,
+          "note": "KYC not verified, country tier 2"
+        },
+        {
+          "factor": "Horizon on-chain signals",
+          "points": 0,
+          "maxPoints": 5,
+          "note": "No Stellar account found for payer"
+        }
+      ],
+      "reasons": [
+        "Hard gate: Duplicate invoice hash already financed — double-financing risk.",
+        "Disputes & defaults: 6 disputes, 1 defaults (0/10)",
+        "Ticket-size fit: Invoice is 11.3x payer's average ticket (0/10)",
+        "KYC & jurisdiction: KYC not verified, country tier 2 (0/5)"
+      ],
+      "terms": {
+        "mode": "none",
+        "beneficiaryClaimAfterDays": 0,
+        "funderReclaimAfterDays": 0,
+        "advanceRate": 0,
+        "haircutPct": 100,
+        "feeBps": 0,
+        "lockDays": 0,
+        "upfrontPct": 0,
+        "tranches": 0
+      }
+    }
+  }
+]

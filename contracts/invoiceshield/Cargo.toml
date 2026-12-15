@@ -1,0 +1,19 @@
+[package]
+name = "invoiceshield"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+soroban-sdk = "30"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+
+[dev-dependencies]
+soroban-sdk = { version = "30", features = ["testutils"] }
