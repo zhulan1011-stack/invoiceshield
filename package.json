@@ -9,7 +9,8 @@
     "test": "npm run build && node --test tests/*.test.mjs",
     "demo": "npm run build && node dist/demo.js",
     "serve": "npm run build && node dist/server.js",
-    "testnet:escrow": "node scripts/testnet-escrow.mjs"
+    "testnet:escrow": "node scripts/testnet-escrow.mjs",
+    "build:pages": "npm run build && node scripts/build-pages.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"

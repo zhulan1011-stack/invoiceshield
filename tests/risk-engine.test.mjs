@@ -4,6 +4,7 @@ import { assessInvoice, assessAll } from "../dist/risk-engine.js";
 import { SEEDED_INVOICES } from "../dist/seeded.js";
 import { planEscrow } from "../dist/escrow.js";
 import { summarizeHorizon } from "../dist/horizon.js";
+import { readFileSync } from "node:fs";
 
 test("seeded demo yields all four verdicts in order", () => {
   assert.deepEqual(assessAll(SEEDED_INVOICES).map((a) => a.verdict),
@@ -74,4 +75,13 @@ test("horizon summariser: missing account, USDC balance, payment recency", () =>
 
 test("determinism: same input, same assessment", () => {
   assert.deepEqual(assessInvoice(SEEDED_INVOICES[1]), assessInvoice(SEEDED_INVOICES[1]));
+});
+
+test("Pages demo data stays in sync with the risk engine", () => {
+  const html = readFileSync(new URL("../docs/index.html", import.meta.url), "utf8");
+  const match = html.match(/window\.INVOICESHIELD_DEMO_DATA=(\[[\s\S]*?\]);<\/script>/);
+  assert.ok(match, "embedded demo data present");
+  const embedded = JSON.parse(match[1]);
+  assert.deepEqual(embedded.map((x) => x.assessment), JSON.parse(JSON.stringify(assessAll(SEEDED_INVOICES))));
+  assert.doesNotMatch(html, /Manual test:/);
 });

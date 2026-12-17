@@ -36,7 +36,7 @@ Explainable invoice-risk scoring that sets the terms of a Stellar escrow — goo
 ```
 Suppliers ship goods today and get paid in 30–90 days. Financiers who could advance that money fear one thing above all: the invoice is fake, duplicated, or the payer never pays. So small suppliers get declined, or charged punitive rates.
 
-InvoiceShield puts a deterministic, explainable risk gate in front of a Stellar escrow. Every invoice is scored 0–100 across 10 weighted factors — on-time payment rate, average delay, track record, disputes and defaults, account age, ticket-size anomaly, payer concentration, tenor, KYC/jurisdiction, and live Horizon on-chain signals. Every point is attributed: the factors sum to the score, so a financier can see exactly why a verdict was reached. No black box.
+InvoiceShield puts a deterministic, explainable risk gate in front of a Stellar escrow. Every invoice is scored 0–100 across 10 weighted factors — on-time payment rate, average delay, track record, disputes and defaults, account age, ticket-size anomaly, payer concentration, tenor, KYC/jurisdiction, and Horizon on-chain signals (live lookup implemented; demo values fictional). Every point is attributed: the factors sum to the score, so a financier can see exactly why a verdict was reached. No black box.
 
 The verdict — not a salesperson — sets the escrow terms:
 
@@ -61,11 +61,11 @@ Source: https://github.com/zhulan1011-stack/invoiceshield
 ```
 Two escrow rails, both proven on Stellar testnet:
 
-1. Soroban contract CCHXCMDGMTY66TWWGXGQTCVKVWJYIITOMNPNJ33RYBJ3QNNG5EWL6OLO — deposit / release / refund / dispute / arbiter-split, with an on-chain invoice-hash registry so the same invoice can never be financed twice. Proven end-to-end: a 250 test-USDC escrow released after its lock (early release and a duplicate invoice-hash deposit were both rejected on-chain), and a 100 XLM escrow that was disputed, frozen, and arbiter-resolved 70/30.
+1. Soroban contract CCHXCMDGMTY66TWWGXGQTCVKVWJYIITOMNPNJ33RYBJ3QNNG5EWL6OLO — deposit / release / refund / dispute / arbiter-split, with an on-chain invoice-hash registry so the same invoice can never be financed twice. Proven end-to-end: a 250 test-USDC escrow released after its lock (early release and a duplicate invoice-hash deposit were rejected in testnet simulation), and a 100 XLM escrow that was disputed, frozen, and arbiter-resolved 70/30.
 
-2. Classic claimable balances with time predicates — the beneficiary can claim after the lock date and the funder can reclaim after the reclaim date, enforced by the network, not by our server. Proven with a 25 XLM escrow and a 100 test-USDC escrow claimed by the beneficiary (final balance 350 test-USDC).
+2. Classic claimable balances with time predicates — the beneficiary can claim after the lock date and the funder can reclaim after the reclaim date, enforced by the network, not by our server. Proven with a 25 XLM claimable-balance creation and a 100 test-USDC escrow claimed by the beneficiary (final balance 350 test-USDC).
 
-Horizon API supplies live payer account/payment signals as one of the 10 risk factors.
+Horizon API lookup is implemented for payer account/payment signals as one of the 10 risk factors; seeded demo signal values are fictional.
 
 Explorer: https://stellar.expert/explorer/testnet/contract/CCHXCMDGMTY66TWWGXGQTCVKVWJYIITOMNPNJ33RYBJ3QNNG5EWL6OLO
 All transaction hashes are in evidence/soroban-testnet.json and evidence/testnet.json in the repo.
@@ -77,7 +77,7 @@ Note: test-USDC is issued by an ephemeral testnet issuer — it is not Circle US
 
 ```
 Real and verifiable:
-• TypeScript risk engine (10 factors, hard gates, deterministic — same input, same score), 8/8 tests passing.
+• TypeScript risk engine (10 factors, hard gates, deterministic — same input, same score), 9/9 tests passing.
 • Soroban escrow contract deployed on testnet with Rust unit tests (deposit, release, refund, dispute, arbiter split, duplicate-hash rejection, early-release rejection).
 • Classic claimable-balance escrow proven on testnet (XLM and test-USDC).
 • Horizon enrichment for payer on-chain signals.
@@ -94,7 +94,7 @@ Mocked / not done yet (stated plainly):
 
 ```
 npm install
-npm test            # build + 8 tests
+npm test            # build + 9 tests
 npm run demo        # four seeded verdicts in the terminal
 npm run serve       # mobile UI + API at http://localhost:4173
 cargo test --manifest-path contracts/invoiceshield/Cargo.toml   # Soroban contract tests
@@ -140,7 +140,7 @@ Built fresh for this Stellar submission. The builder previously shipped LongTail
 
 - [x] **Official Rules verified live:** Indonesia not excluded, solo allowed, no interview/live pitch, video optional, winner Didit KYC + W-8BEN within 14 days, XLM payout.
 - [x] Approved redesign applied to the demo (hero → verdict selector → assessment → terms → proof); QA at 320/390/430px.
-- [ ] Push public repo; confirm README renders, judge quickstart works from a clean clone, `npm test` 8/8, contract tests pass. Fill `https://github.com/zhulan1011-stack/invoiceshield`.
+- [ ] Push public repo; confirm README renders, judge quickstart works from a clean clone, `npm test` 9/9, contract tests pass. Fill `https://github.com/zhulan1011-stack/invoiceshield`.
 - [ ] Host demo (e.g. GitHub Pages `docs/index.html`); open it logged-out on a phone. Fill `https://zhulan1011-stack.github.io/invoiceshield/`.
 - [ ] Record + upload the 90s video from `VIDEO_SCRIPT.md` with captions (`captions.srt`); watch it end-to-end. Fill `[VIDEO_URL]`.
 - [ ] Re-check every number in this file against the live demo (97.41 / 71.53 / 52.14 / 24.43) and every tx hash against `evidence/`.

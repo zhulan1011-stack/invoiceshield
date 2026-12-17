@@ -20,7 +20,6 @@ payer above $25,000.
 **Live demo:** https://zhulan1011-stack.github.io/invoiceshield/  
 **Repository:** https://github.com/zhulan1011-stack/invoiceshield
 
-![InvoiceShield demo](assets/screenshot-home.png)
 
 ## Judge quickstart (60 seconds)
 
@@ -33,7 +32,7 @@ payer above $25,000.
 3. Verify on-chain: contract
    `CCHXCMDGMTY66TWWGXGQTCVKVWJYIITOMNPNJ33RYBJ3QNNG5EWL6OLO` on
    Stellar testnet; every tx hash is in `evidence/soroban-testnet.json`.
-4. `npm ci && npm test` (8 tests) and
+4. `npm ci && npm test` (9 tests) and
    `cargo test --manifest-path contracts/invoiceshield/Cargo.toml`.
 
 ## Who it's for first
@@ -54,7 +53,8 @@ or outright rejection — are set by the explainable risk verdict.
   ticket-size anomaly, concentration, tenor, KYC/jurisdiction, Horizon
   on-chain signals). Every point is attributed; factors sum to the score.
 - **Horizon enrichment** (`src/horizon.ts`) — live account/payment lookup
-  on Stellar testnet (or public Horizon), summarised into risk signals.
+  on Stellar testnet (or public Horizon) is implemented and summarised into
+  risk signals; the seeded demo values are fictional, not live lookups.
 - **Classic Stellar escrow, proven on testnet** (`src/escrow.ts`,
   `scripts/testnet-escrow.mjs`) — a claimable balance where the
   beneficiary can claim after the lock date and the funder can reclaim
@@ -65,7 +65,7 @@ or outright rejection — are set by the explainable risk verdict.
   ([explorer](https://stellar.expert/explorer/testnet/contract/CCHXCMDGMTY66TWWGXGQTCVKVWJYIITOMNPNJ33RYBJ3QNNG5EWL6OLO)).
   Proven end-to-end in [`evidence/soroban-testnet.json`](evidence/soroban-testnet.json):
   250 test-USDC escrow released after lock (early release and duplicate
-  invoice-hash deposit both rejected on-chain), 100 XLM escrow disputed
+  invoice-hash deposit rejected in testnet simulation before submission), 100 XLM escrow disputed
   and arbiter-resolved 70/30, plus a classic 100 test-USDC
   claimable-balance escrow claimed by the beneficiary (final balance
   350 test-USDC). Test-USDC is issued by an ephemeral testnet issuer —
@@ -77,8 +77,9 @@ or outright rejection — are set by the explainable risk verdict.
   deposit / release / refund / dispute / arbiter-split, with an on-chain
   double-financing guard (one escrow per invoice hash) and Rust unit
   tests (`cargo test`).
-- **Tests** — 8 passing (`npm test`), covering verdicts, hard gates,
-  term tightening, escrow planning, Horizon summarising, determinism.
+- **Tests** — 9 passing (`npm test`), covering verdicts, hard gates,
+  term tightening, escrow planning, Horizon summarising, determinism, and
+  Pages demo-data sync with the engine.
 
 ## What's NOT done yet (honest list)
 
@@ -108,7 +109,8 @@ contract here are new.
 
 ```bash
 npm install
-npm test          # build + 8 tests
+npm test          # build + 9 tests
+npm run build:pages # regenerate docs/index.html from web/ + engine data
 npm run demo      # seeded verdicts in the terminal
 npm run serve     # mobile UI + API at http://localhost:4173
 npm run testnet:escrow   # real testnet claimable-balance escrow proof
