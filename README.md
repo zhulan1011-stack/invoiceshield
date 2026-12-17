@@ -17,14 +17,19 @@ Hard gates override any score: duplicate invoice hash (double financing),
 recorded default with poor history, >30% dispute rate, or an unverified
 payer above $25,000.
 
+**Live demo:** https://zhulan1011-stack.github.io/invoiceshield/  
+**Repository:** https://github.com/zhulan1011-stack/invoiceshield
+
 ![InvoiceShield demo](assets/screenshot-home.png)
 
 ## Judge quickstart (60 seconds)
 
-1. Open the hosted demo (GitHub Pages, `docs/index.html`) or
-   `docs/index.html` locally — four invoices, one per verdict, no key.
-2. Tap **Why this verdict?** on Pacific Retail Group (ACCEPT 97.41) and
-   QuickFlip Trading (REJECT, duplicate-invoice hard gate).
+1. Open the [hosted demo](https://zhulan1011-stack.github.io/invoiceshield/)
+   or `docs/index.html` locally — four invoices, one per verdict, no key.
+2. Use the verdict selector, then tap **Why this verdict? All 10 factors**
+   on Pacific Retail Group (ACCEPT 97.41) and QuickFlip Trading
+   (REJECT, duplicate-invoice hard gate). Tap **Review escrow terms**
+   for the readable term simulation and **Verify testnet proof** for tx links.
 3. Verify on-chain: contract
    `CCHXCMDGMTY66TWWGXGQTCVKVWJYIITOMNPNJ33RYBJ3QNNG5EWL6OLO` on
    Stellar testnet; every tx hash is in `evidence/soroban-testnet.json`.

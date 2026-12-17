@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:12,000
+A supplier ships goods today and gets paid in ninety days — if the invoice is even real. InvoiceShield scores that risk, and locks the money in Stellar escrow.
+
+2
+00:00:12,000 --> 00:00:35,000
+Pacific Retail Group scores ninety-seven point four. Ninety-seven percent of a hundred and forty-two invoices paid on time — and every point is explained, factor by factor. No black box. Verdict: ACCEPT, a ninety-six percent advance, locked in escrow for thirty days.
+
+3
+00:00:35,000 --> 00:00:52,000
+A weaker payer is not just declined. HarbourBuild scores fifty-two — so the deal is converted: the payer puts thirty percent upfront, and the rest escrows in tranches. Four verdicts, four different deals. The verdict sets the terms.
+
+4
+00:00:52,000 --> 00:01:05,000
+And QuickFlip? Duplicate invoice hash. Hard gate. No escrow is created — whatever the score says. That is how double financing stops before money moves.
+
+5
+00:01:05,000 --> 00:01:22,000
+This is proven on Stellar testnet: a Soroban escrow released two hundred and fifty test-USDC after its lock, rejected an early release and a duplicate, and an arbiter split a disputed escrow seventy-thirty. Demo invoices are fictional; the engine and escrow are real.
+
+6
+00:01:22,000 --> 00:01:30,000
+Explainable risk in front. Stellar escrow behind. That's InvoiceShield.

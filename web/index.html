@@ -3,24 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="InvoiceShield — explainable invoice risk verdicts that set Stellar escrow terms.">
 <title>InvoiceShield — risk-gated invoice escrow on Stellar</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <div class="brand">🛡️ InvoiceShield</div>
-  <p class="tag">Risk-gated invoice escrow on Stellar. Every verdict explained, every escrow time-locked by the network.</p>
-  <div class="legend">
-    <span class="chip accept">ACCEPT</span><span class="chip haircut">HAIRCUT</span>
-    <span class="chip convert">CONVERT</span><span class="chip reject">REJECT</span>
-  </div>
-</header>
-<main id="list" aria-live="polite"><p class="muted">Loading seeded demo invoices…</p></main>
-<footer>
-  <p>Demo data is fictional. Escrow simulation is unsigned and never submitted.
-  Classic path: Stellar claimable balances with time predicates.
-  Soroban contract source included for dispute/arbiter logic.</p>
-</footer>
+<div class="phone">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">◆</span>InvoiceShield<span class="net">STELLAR TESTNET</span></div>
+    <h1>Get paid before the due date — without financing a fake invoice.</h1>
+    <p class="lede">An explainable risk gate sets the terms. Stellar escrow locks the advance.</p>
+    <div class="proof-stats" aria-label="Product proof summary">
+      <div><b>4</b><span>verdict paths</span></div>
+      <div><b>10</b><span>risk factors</span></div>
+      <div><b>On-chain</b><span>escrow proof</span></div>
+    </div>
+  </header>
+
+  <main>
+    <p class="label">How it works</p>
+    <div class="flow" aria-label="Invoice checked, risk verdict, escrow locked">
+      <div class="step"><i aria-hidden="true">▤</i>Invoice checked</div><span class="arrow" aria-hidden="true">→</span>
+      <div class="step"><i aria-hidden="true">◎</i>Risk verdict</div><span class="arrow" aria-hidden="true">→</span>
+      <div class="step"><i aria-hidden="true">⬢</i>Escrow locked</div>
+    </div>
+
+    <p class="label">Example assessments</p>
+    <div id="selector" class="selector" role="tablist" aria-label="Choose an example invoice"></div>
+    <section id="assessment" aria-live="polite"><p class="loading">Loading assessments…</p></section>
+
+    <section id="proof" class="proof-card">
+      <p class="label">Verify the proof</p>
+      <h2>Real escrow, testnet assets</h2>
+      <p>The Soroban contract rejected an early release and a duplicate invoice hash, released 250 test-USDC after its lock, and resolved a disputed 100 XLM escrow 70/30.</p>
+      <a class="proof-link primary-link" href="https://stellar.expert/explorer/testnet/contract/CCHXCMDGMTY66TWWGXGQTCVKVWJYIITOMNPNJ33RYBJ3QNNG5EWL6OLO" target="_blank" rel="noreferrer">Open contract on Stellar Expert ↗</a>
+      <div class="tx-list">
+        <a href="https://stellar.expert/explorer/testnet/tx/427147fddab6c1e22fca445add4bf126ee4e8dea2f75920b8a64ceb36763ff42" target="_blank" rel="noreferrer"><span>Escrow deposit</span><code>427147…ff42</code></a>
+        <a href="https://stellar.expert/explorer/testnet/tx/6260fe3c3156510d0a8564d6d6bc0140606c85e2c6de81ee903f95e1928f9d14" target="_blank" rel="noreferrer"><span>Release after lock</span><code>6260fe…9d14</code></a>
+        <a href="https://stellar.expert/explorer/testnet/tx/8b038ab11120cf8e1f7c099a0f51a52166883c38115abfdda7d6f26257bb05a1" target="_blank" rel="noreferrer"><span>Arbiter split 70/30</span><code>8b038a…a1</code></a>
+        <a href="https://stellar.expert/explorer/testnet/tx/1af9dcde94c64a7b852af70e218fd02a8ba8a45c092c1e3236e835e165eeb404" target="_blank" rel="noreferrer"><span>Classic escrow claim</span><code>1af9dc…b404</code></a>
+      </div>
+      <p class="honest"><strong>Honest boundary:</strong> demo invoices are fictional and test-USDC is test-issued, not Circle USDC. The risk engine and Stellar testnet escrow proof are real; this page simulates terms and does not submit a wallet transaction.</p>
+    </section>
+  </main>
+  <footer>InvoiceShield · Explainable risk in front. Stellar escrow behind.</footer>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
